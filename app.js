@@ -52,9 +52,45 @@
     return a;
   }
 
+  const STORAGE_ANON_ID = "hl2_survey_anon_id";
+  const STORAGE_SUBMITTED = "hl2_survey_submitted";
+  const STORAGE_RUN_COUNT = "hl2_survey_run_count";
+
+  function safeStorageGet(key) {
+    try { return window.localStorage.getItem(key); } catch (_) { return null; }
+  }
+
+  function safeStorageSet(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (_) {}
+  }
+
+  function safeStorageRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (_) {}
+  }
+
+  function randomShortId() {
+    if (window.crypto && crypto.getRandomValues) {
+      const bytes = new Uint8Array(6);
+      crypto.getRandomValues(bytes);
+      return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    return Math.random().toString(16).slice(2, 14).padEnd(12, "0");
+  }
+
+  // Persistent anonymous browser ID (stays the same across visits on this browser)
+  function getOrCreateAnonId() {
+    let id = safeStorageGet(STORAGE_ANON_ID);
+    if (!id) {
+      id = "anon-" + randomShortId();
+      safeStorageSet(STORAGE_ANON_ID, id);
+    }
+    return id;
+  }
+
   function makeSessionId() {
-    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-    return "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+    const anonId = getOrCreateAnonId();
+    const prevRuns = parseInt(safeStorageGet(STORAGE_RUN_COUNT) || "0", 10) || 0;
+    return prevRuns === 0 ? anonId : `${anonId}_r${prevRuns + 1}`;
   }
 
   function showScreen(name) {
@@ -330,6 +366,9 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload),
       });
+      const prevRuns = parseInt(safeStorageGet(STORAGE_RUN_COUNT) || "0", 10) || 0;
+      safeStorageSet(STORAGE_RUN_COUNT, String(prevRuns + 1));
+      safeStorageSet(STORAGE_SUBMITTED, new Date().toISOString());
       showScreen("thanks");
     } catch (err) {
       console.error("Submission error:", err);
@@ -421,6 +460,23 @@
 
   // Init
   async function init() {
+    // Allow developer reset via ?reset=1 for local testing
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("reset") === "1") {
+      safeStorageRemove(STORAGE_SUBMITTED);
+    }
+
+    // Ensure anonymous ID is initialized for this browser
+    getOrCreateAnonId();
+
+    // Prevent accidental repeat submissions from the same browser
+    if (safeStorageGet(STORAGE_SUBMITTED) && window.SURVEY_CONFIG && window.SURVEY_CONFIG.SUBMIT_URL) {
+      thanksMsg.textContent =
+        "You have already completed this survey from this browser. Thank you for participating in this graduation research!";
+      showScreen("thanks");
+      return;
+    }
+
     if (!window.SURVEY_CONFIG || !window.SURVEY_CONFIG.SUBMIT_URL) {
       demoBanner.classList.remove("hidden");
     }
