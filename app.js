@@ -162,12 +162,16 @@
   function renderCurrentPair() {
     const total = state.pairs.length;
     const p = state.pairs[state.currentIndex];
-    progressText.textContent = `Pair ${state.currentIndex + 1} of ${total}`;
+    progressText.textContent = `Question ${state.currentIndex + 1} of ${total}`;
     progressFill.style.width = `${(state.currentIndex / total) * 100}%`;
     btnBack.disabled = state.currentIndex === 0;
 
     cardLeft.classList.remove("picked");
     cardRight.classList.remove("picked");
+    if (state.answers[state.currentIndex]) {
+      if (state.answers[state.currentIndex].picked_side === "A") cardLeft.classList.add("picked");
+      if (state.answers[state.currentIndex].picked_side === "B") cardRight.classList.add("picked");
+    }
 
     imgLeft.src = p.leftImg;
     imgRight.src = p.rightImg;
@@ -338,11 +342,16 @@
   demoForm.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!state.catalog) return;
+    const artEl = demoForm.querySelector('input[name="art_knowledge"]:checked');
+    const gameEl = demoForm.querySelector('input[name="gaming_freq"]:checked');
+    const dispEl = demoForm.querySelector('input[name="display_type"]:checked');
+    if (!artEl || !gameEl || !dispEl) return;
+
     state.sessionId = makeSessionId();
     state.demographics = {
-      art_knowledge: document.getElementById("art-knowledge").value,
-      gaming_freq: document.getElementById("gaming-freq").value,
-      display_type: document.getElementById("display-type").value,
+      art_knowledge: artEl.value,
+      gaming_freq: gameEl.value,
+      display_type: dispEl.value,
     };
     state.pairs = generateSessionPairs(state.catalog);
     state.answers = new Array(state.pairs.length);
@@ -352,16 +361,16 @@
   });
 
   cardLeft.addEventListener("click", (e) => {
-    if (e.target.closest(".btn-zoom")) return;
+    if (e.target.closest(".link-zoom")) return;
     recordChoice("A");
   });
 
   cardRight.addEventListener("click", (e) => {
-    if (e.target.closest(".btn-zoom")) return;
+    if (e.target.closest(".link-zoom")) return;
     recordChoice("B");
   });
 
-  document.querySelectorAll(".btn-zoom").forEach((btn) => {
+  document.querySelectorAll(".link-zoom").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       openZoom(btn.dataset.side);
