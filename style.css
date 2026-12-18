@@ -50,8 +50,7 @@ html, body {
 /* Wide viewport-adaptive column for side-by-side material comparison:
    fills available screen width & height up to native 920px per render with zero vertical scrolling */
 .compare-column {
-  max-width: min(1920px, 96vw, calc((100vh - 205px) * 2 + 56px));
-  min-width: min(960px, 96vw);
+  max-width: min(1920px, 96vw, calc((100vh - 280px) * 2 + 56px));
   margin: 0 auto;
 }
 
@@ -331,7 +330,7 @@ textarea:focus {
   background: #000000;
   aspect-ratio: 1 / 1;
   width: 100%;
-  max-height: calc(100vh - 210px);
+  max-height: calc(100vh - 280px);
   display: flex;
   align-items: center;
   justify-content: center;
