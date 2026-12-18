@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "codes": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "category_quota": {
+    "plaster": 6,
+    "concrete": 6,
+    "tile": 4,
+    "brick": 4,
+    "metal": 3,
+    "wood": 1
+  },
+  "consistency_checks": 2,
+  "materials": [
+    {
+      "id": "m01",
+      "cat": "brick"
+    },
+    {
+      "id": "m02",
+      "cat": "brick"
+    },
+    {
+      "id": "m03",
+      "cat": "brick"
+    },
+    {
+      "id": "m04",
+      "cat": "brick"
+    },
+    {
+      "id": "m05",
+      "cat": "brick"
+    },
+    {
+      "id": "m06",
+      "cat": "brick"
+    },
+    {
+      "id": "m07",
+      "cat": "brick"
+    },
+    {
+      "id": "m08",
+      "cat": "concrete"
+    },
+    {
+      "id": "m09",
+      "cat": "concrete"
+    },
+    {
+      "id": "m10",
+      "cat": "concrete"
+    },
+    {
+      "id": "m11",
+      "cat": "concrete"
+    },
+    {
+      "id": "m12",
+      "cat": "concrete"
+    },
+    {
+      "id": "m13",
+      "cat": "concrete"
+    },
+    {
+      "id": "m14",
+      "cat": "concrete"
+    },
+    {
+      "id": "m15",
+      "cat": "concrete"
+    },
+    {
+      "id": "m16",
+      "cat": "concrete"
+    },
+    {
+      "id": "m17",
+      "cat": "concrete"
+    },
+    {
+      "id": "m18",
+      "cat": "metal"
+    },
+    {
+      "id": "m19",
+      "cat": "metal"
+    },
+    {
+      "id": "m20",
+      "cat": "metal"
+    },
+    {
+      "id": "m21",
+      "cat": "metal"
+    },
+    {
+      "id": "m22",
+      "cat": "plaster"
+    },
+    {
+      "id": "m23",
+      "cat": "plaster"
+    },
+    {
+      "id": "m24",
+      "cat": "plaster"
+    },
+    {
+      "id": "m25",
+      "cat": "plaster"
+    },
+    {
+      "id": "m26",
+      "cat": "plaster"
+    },
+    {
+      "id": "m27",
+      "cat": "plaster"
+    },
+    {
+      "id": "m28",
+      "cat": "plaster"
+    },
+    {
+      "id": "m29",
+      "cat": "plaster"
+    },
+    {
+      "id": "m30",
+      "cat": "plaster"
+    },
+    {
+      "id": "m31",
+      "cat": "plaster"
+    },
+    {
+      "id": "m32",
+      "cat": "plaster"
+    },
+    {
+      "id": "m33",
+      "cat": "tile"
+    },
+    {
+      "id": "m34",
+      "cat": "tile"
+    },
+    {
+      "id": "m35",
+      "cat": "tile"
+    },
+    {
+      "id": "m36",
+      "cat": "tile"
+    },
+    {
+      "id": "m37",
+      "cat": "tile"
+    },
+    {
+      "id": "m38",
+      "cat": "tile"
+    },
+    {
+      "id": "m39",
+      "cat": "tile"
+    },
+    {
+      "id": "m40",
+      "cat": "tile"
+    },
+    {
+      "id": "m41",
+      "cat": "wood"
+    },
+    {
+      "id": "m42",
+      "cat": "wood"
+    }
+  ]
+}
