@@ -63,10 +63,11 @@
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  // Build a mathematically balanced 26-pair session for this respondent:
-  // - 24 core pairs: exact category stratification, 24 distinct materials,
-  //   each of the 6 pipeline pairs appears 4x (2x L/R + 2x R/L -> exact 50/50 L/R)
-  // - 2 hidden flipped consistency checks placed >= 10 pairs after originals
+  // Build a mathematically balanced 30-pair session for this respondent:
+  // - 28 core pairs: exact category stratification (28 distinct materials),
+  //   base 24 balanced pairs (4x each of 6 unordered pairs, 2L/2R) + 4 extra pairs
+  //   forming a random directed 4-cycle over A/B/C/D -> EXACT 7 Left / 7 Right per pipeline!
+  // - 2 hidden flipped consistency checks placed >= 10 pairs after originals -> 30 total
   function generateSessionPairs(catalog) {
     const byCat = {};
     for (const m of catalog.materials) {
@@ -74,7 +75,7 @@
       byCat[m.cat].push(m);
     }
 
-    // 1. Stratified sample of 24 distinct materials
+    // 1. Stratified sample of distinct materials (28)
     const chosenMats = [];
     for (const [cat, quota] of Object.entries(catalog.category_quota)) {
       const pool = shuffle(byCat[cat] || []);
@@ -82,7 +83,7 @@
     }
     const shuffledMats = shuffle(chosenMats);
 
-    // 2. Exact 24 directed pipeline pairs (4x each of 6 unordered pairs, 2 each direction)
+    // 2. Exact balanced directed pipeline pairs
     const codes = catalog.codes; // ["A", "B", "C", "D"]
     const directedPairs = [];
     for (let i = 0; i < codes.length; i++) {
@@ -91,6 +92,13 @@
         directedPairs.push([codes[i], codes[j]]);
         directedPairs.push([codes[j], codes[i]]);
         directedPairs.push([codes[j], codes[i]]);
+      }
+    }
+    // Add random directed 4-cycle(s) if core count > 24 (preserves exact 50/50 L/R per pipeline)
+    while (directedPairs.length < shuffledMats.length) {
+      const perm = shuffle(codes);
+      for (let k = 0; k < perm.length && directedPairs.length < shuffledMats.length; k++) {
+        directedPairs.push([perm[k], perm[(k + 1) % perm.length]]);
       }
     }
     const shuffledPairs = shuffle(directedPairs);
@@ -127,7 +135,7 @@
     }
 
     const full = core.slice();
-    const insertPositions = [18, 24];
+    const insertPositions = [Math.max(18, full.length - 7), full.length - 1];
     picked.forEach((orig, k) => {
       const flipped = {
         pairIndex: 0,
@@ -143,7 +151,7 @@
       full.splice(insertPositions[k], 0, flipped);
     });
 
-    // Renumber sequentially 1..26
+    // Renumber sequentially 1..30
     full.forEach((p, idx) => {
       p.pairIndex = idx + 1;
     });
