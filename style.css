@@ -26,7 +26,7 @@ html, body {
 }
 
 .page {
-  padding: 20px 16px 48px;
+  padding: 12px 16px 24px;
 }
 
 .screen {
@@ -47,9 +47,11 @@ html, body {
   margin: 0 auto;
 }
 
-/* Wider column only for side-by-side material comparison */
+/* Wide viewport-adaptive column for side-by-side material comparison:
+   fills available screen width & height up to native 920px per render with zero vertical scrolling */
 .compare-column {
-  max-width: 1120px;
+  max-width: min(1920px, 96vw, calc((100vh - 205px) * 2 + 56px));
+  min-width: min(960px, 96vw);
   margin: 0 auto;
 }
 
@@ -227,14 +229,15 @@ textarea:focus {
 /* Comparison Question Card */
 .compare-card {
   border-top: 6px solid var(--primary);
-  padding: 20px 24px;
+  padding: 14px 18px;
+  margin-bottom: 0;
 }
 
 .compare-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .progress-text {
@@ -252,7 +255,7 @@ textarea:focus {
   width: 100%;
   height: 4px;
   background: #e8eaed;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .progress-fill {
@@ -263,7 +266,7 @@ textarea:focus {
 }
 
 .question-title {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   font-size: 17px;
   font-weight: 500;
   color: var(--text);
@@ -272,7 +275,7 @@ textarea:focus {
 .arena {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 14px;
 }
 
 .choice-col {
@@ -328,6 +331,7 @@ textarea:focus {
   background: #000000;
   aspect-ratio: 1 / 1;
   width: 100%;
+  max-height: calc(100vh - 210px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -375,8 +379,8 @@ textarea:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 18px;
-  padding-top: 14px;
+  margin-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid #eceff1;
 }
 
@@ -424,6 +428,13 @@ textarea:focus {
 }
 
 @media (max-width: 760px) {
+  .compare-column {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .img-box {
+    max-height: none;
+  }
   .arena {
     grid-template-columns: 1fr;
   }
