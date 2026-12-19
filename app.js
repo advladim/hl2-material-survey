@@ -139,6 +139,7 @@
     }
     const shuffledPairs = shuffle(directedPairs);
 
+    const imgVer = catalog.version || 2;
     const core = shuffledMats.map((mat, idx) => {
       const [leftCode, rightCode] = shuffledPairs[idx];
       return {
@@ -147,8 +148,8 @@
         category: mat.cat,
         leftCode,
         rightCode,
-        leftImg: `images/${mat.id}_${leftCode}.jpg`,
-        rightImg: `images/${mat.id}_${rightCode}.jpg`,
+        leftImg: `images/${mat.id}_${leftCode}.jpg?v=${imgVer}`,
+        rightImg: `images/${mat.id}_${rightCode}.jpg?v=${imgVer}`,
         isConsistencyCheck: false,
         consistencyOf: "",
       };
@@ -481,7 +482,7 @@
       demoBanner.classList.remove("hidden");
     }
     try {
-      const res = await fetch("materials.json");
+      const res = await fetch("materials.json?v=2", { cache: "no-cache" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.catalog = await res.json();
     } catch (err) {
