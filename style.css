@@ -134,12 +134,14 @@ legend, .field-label {
   background: #f8f9fa;
 }
 
-.radio-row input[type="radio"] {
+.radio-row input[type="radio"],
+.radio-row input[type="checkbox"] {
   width: 17px;
   height: 17px;
   margin: 0;
   accent-color: var(--primary);
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 textarea {
@@ -269,6 +271,57 @@ textarea:focus {
   font-size: 17px;
   font-weight: 500;
   color: var(--text);
+}
+
+.question-title.imc-prompt {
+  background: #e8f0fe;
+  border-left: 4px solid var(--primary);
+  padding: 8px 12px;
+  border-radius: 2px;
+}
+
+/* Prolific Completion Panel (shown only to Prolific participants) */
+.prolific-box {
+  margin-top: 16px;
+  padding: 16px;
+  background: #f8f9fa;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.prolific-heading {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.prolific-code-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 14px;
+  flex-wrap: wrap;
+}
+
+.prolific-code-row code {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 3px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.btn-sm {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+.prolific-link {
+  display: inline-block;
+  text-decoration: none;
 }
 
 .arena {

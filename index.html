@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Half-Life 2 Material Realism Survey</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <main class="page">
@@ -13,12 +13,12 @@
       <div class="form-column">
         <div class="form-card title-card">
           <h1>Half-Life 2 Material Realism Survey</h1>
-          <p class="form-desc">
-            Thank you for taking part in this graduation research survey (approx. 5–7 minutes).
+          <p class="form-desc" id="intro-desc">
+            Thank you for taking part in this graduation research survey (approx. 3–4 minutes).
             You will compare 30 pairs of 3D material renders (Material A on the left, Material B on the right)
             and choose which one looks <strong>more realistic</strong>. There are no right or wrong answers.
           </p>
-          <p class="form-desc">
+          <p class="form-desc" id="privacy-text">
             <strong>Privacy:</strong> All recorded responses are completely anonymous — no name, email, or IP address is collected.
             A random anonymous ID is stored only in your browser to prevent duplicate submissions.
           </p>
@@ -60,6 +60,16 @@
             </fieldset>
           </div>
 
+          <div class="form-card question-card">
+            <fieldset>
+              <legend>4. Consent <span class="req">*</span></legend>
+              <label class="radio-row">
+                <input type="checkbox" id="consent-check" required />
+                <span>I voluntarily agree to participate in this graduation research study and have my responses recorded for academic analysis.</span>
+              </label>
+            </fieldset>
+          </div>
+
           <div class="form-actions">
             <button type="submit" id="btn-start" class="btn-primary">Next</button>
             <span class="page-indicator">Page 1 of 3</span>
@@ -80,7 +90,7 @@
             <div id="progress-fill" class="progress-fill"></div>
           </div>
 
-          <h2 class="question-title">Which material looks more realistic? <span class="req">*</span></h2>
+          <h2 id="question-title" class="question-title">Which material looks more realistic? <span class="req">*</span></h2>
 
           <div class="arena">
             <div class="choice-col" id="card-left" role="button" tabindex="0" aria-label="Choose Material A (Left)">
@@ -125,7 +135,7 @@
       <div class="form-column">
         <div class="form-card title-card">
           <h1>Half-Life 2 Material Realism Survey</h1>
-          <p class="form-desc">
+          <p class="form-desc" id="finish-desc">
             You have completed all 30 material comparisons. Click <strong>Submit</strong> below to record your answers.
           </p>
         </div>
@@ -156,6 +166,19 @@
           <p class="form-desc" id="thanks-msg">
             Your response has been recorded. Thank you for participating in this graduation research!
           </p>
+
+          <!-- Shown ONLY to Prolific participants after completing & submitting -->
+          <div id="prolific-complete-box" class="prolific-box hidden">
+            <p class="prolific-heading">Prolific Completion</p>
+            <p id="prolific-redirect-note" class="form-desc"></p>
+            <div id="prolific-code-row" class="prolific-code-row hidden">
+              <span>Completion code:</span>
+              <code id="prolific-code-value"></code>
+              <button type="button" id="btn-copy-code" class="btn-secondary btn-sm">Copy</button>
+            </div>
+            <a id="btn-prolific-return" class="btn-primary prolific-link hidden" href="#">Return to Prolific Now</a>
+          </div>
+
           <div id="backup-wrap" class="hidden">
             <p class="req-note">Demo mode: download your local test CSV below.</p>
             <button type="button" id="btn-download-csv" class="btn-secondary">Download Test CSV</button>
@@ -178,7 +201,7 @@
     </div>
   </div>
 
-  <script src="config.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="config.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
