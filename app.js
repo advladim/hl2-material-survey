@@ -40,6 +40,13 @@
   const cardRight = document.getElementById("card-right");
   const imgLeft = document.getElementById("img-left");
   const imgRight = document.getElementById("img-right");
+  const imcTileLeft = document.getElementById("imc-tile-left");
+  const imcTileRight = document.getElementById("imc-tile-right");
+  const labelLeftTop = document.getElementById("label-left-top");
+  const labelRightTop = document.getElementById("label-right-top");
+  const labelLeftBottom = document.getElementById("label-left-bottom");
+  const labelRightBottom = document.getElementById("label-right-bottom");
+  const zoomLinks = document.querySelectorAll(".link-zoom");
   const commentsInput = document.getElementById("comments");
   const btnBackFromFinish = document.getElementById("btn-back-from-finish");
   const btnSubmit = document.getElementById("btn-submit");
@@ -254,7 +261,7 @@
         isImc: true,
         expectedSide: "A",
         promptHtml:
-          'Attention check: To confirm you are reading carefully, please select <strong>Material A (Left)</strong> regardless of the images below. <span class="req">*</span>',
+          'Attention Check: To confirm you are paying attention, please select <strong>Option A (Left)</strong> below. <span class="req">*</span>',
       };
       const imc2 = {
         pairIndex: 0,
@@ -269,7 +276,7 @@
         isImc: true,
         expectedSide: "B",
         promptHtml:
-          'Attention check: To confirm you are paying attention, please select <strong>Material B (Right)</strong> regardless of the images below. <span class="req">*</span>',
+          'Attention Check: To confirm you are paying attention, please select <strong>Option B (Right)</strong> below. <span class="req">*</span>',
       };
       // Insert around Question 10 and Question 23 (out of 32 total steps)
       full.splice(9, 0, imc1);
@@ -295,12 +302,39 @@
     progressFill.style.width = `${(state.currentIndex / total) * 100}%`;
     btnBack.disabled = state.currentIndex === 0;
 
+    const leftBox = imgLeft.parentElement;
+    const rightBox = imgRight.parentElement;
+
     if (p.isImc) {
       questionTitle.innerHTML = p.promptHtml;
       questionTitle.classList.add("imc-prompt");
+      imgLeft.classList.add("hidden");
+      imgRight.classList.add("hidden");
+      imcTileLeft.classList.remove("hidden");
+      imcTileRight.classList.remove("hidden");
+      leftBox.classList.add("imc-mode");
+      rightBox.classList.add("imc-mode");
+      zoomLinks.forEach((z) => z.classList.add("hidden"));
+      labelLeftTop.textContent = "Option A";
+      labelRightTop.textContent = "Option B";
+      labelLeftBottom.textContent = "Option A (Left)";
+      labelRightBottom.textContent = "Option B (Right)";
     } else {
       questionTitle.innerHTML = 'Which material looks more realistic? <span class="req">*</span>';
       questionTitle.classList.remove("imc-prompt");
+      imgLeft.classList.remove("hidden");
+      imgRight.classList.remove("hidden");
+      imcTileLeft.classList.add("hidden");
+      imcTileRight.classList.add("hidden");
+      leftBox.classList.remove("imc-mode");
+      rightBox.classList.remove("imc-mode");
+      zoomLinks.forEach((z) => z.classList.remove("hidden"));
+      labelLeftTop.textContent = "Material A";
+      labelRightTop.textContent = "Material B";
+      labelLeftBottom.textContent = "Material A (Left)";
+      labelRightBottom.textContent = "Material B (Right)";
+      imgLeft.src = p.leftImg;
+      imgRight.src = p.rightImg;
     }
 
     cardLeft.classList.remove("picked");
@@ -309,9 +343,6 @@
       if (state.answers[state.currentIndex].picked_side === "A") cardLeft.classList.add("picked");
       if (state.answers[state.currentIndex].picked_side === "B") cardRight.classList.add("picked");
     }
-
-    imgLeft.src = p.leftImg;
-    imgRight.src = p.rightImg;
 
     // Preload next 2 pairs for instant transitions
     preloadPair(state.currentIndex + 1);

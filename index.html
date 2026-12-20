@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Half-Life 2 Material Realism Survey</title>
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <main class="page">
@@ -95,29 +95,37 @@
           <div class="arena">
             <div class="choice-col" id="card-left" role="button" tabindex="0" aria-label="Choose Material A (Left)">
               <div class="choice-bar">
-                <span class="choice-name">Material A</span>
+                <span class="choice-name" id="label-left-top">Material A</span>
                 <button type="button" class="link-zoom" data-side="left">View larger</button>
               </div>
               <div class="img-box">
                 <img id="img-left" alt="Material A" draggable="false" />
+                <div id="imc-tile-left" class="imc-tile hidden">
+                  <span class="imc-tile-letter">A</span>
+                  <span class="imc-tile-sub">Option A (Left)</span>
+                </div>
               </div>
               <div class="choice-radio">
                 <span class="fake-radio"></span>
-                <span>Material A (Left)</span>
+                <span id="label-left-bottom">Material A (Left)</span>
               </div>
             </div>
 
             <div class="choice-col" id="card-right" role="button" tabindex="0" aria-label="Choose Material B (Right)">
               <div class="choice-bar">
-                <span class="choice-name">Material B</span>
+                <span class="choice-name" id="label-right-top">Material B</span>
                 <button type="button" class="link-zoom" data-side="right">View larger</button>
               </div>
               <div class="img-box">
                 <img id="img-right" alt="Material B" draggable="false" />
+                <div id="imc-tile-right" class="imc-tile hidden">
+                  <span class="imc-tile-letter">B</span>
+                  <span class="imc-tile-sub">Option B (Right)</span>
+                </div>
               </div>
               <div class="choice-radio">
                 <span class="fake-radio"></span>
-                <span>Material B (Right)</span>
+                <span id="label-right-bottom">Material B (Right)</span>
               </div>
             </div>
           </div>
@@ -201,7 +209,7 @@
     </div>
   </div>
 
-  <script src="config.js?v=3"></script>
-  <script src="app.js?v=4"></script>
+  <script src="config.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
