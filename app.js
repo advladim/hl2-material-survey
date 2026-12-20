@@ -4,7 +4,7 @@
   const state = {
     catalog: null,
     sessionId: "",
-    source: "ORGANIC",
+    source: "NETWORK",
     isProlific: false,
     isProlificPreview: false,
     prolificPid: "",
@@ -658,7 +658,7 @@
         }
       }
     } else {
-      state.source = customSrc ? `ORGANIC_${customSrc.toUpperCase()}` : "ORGANIC";
+      state.source = customSrc ? `NETWORK_${customSrc.toUpperCase()}` : "NETWORK";
     }
 
     // Allow developer reset via ?reset=1 for local testing
